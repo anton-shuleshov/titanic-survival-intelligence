@@ -16,3 +16,11 @@ jobs:
         run: python scripts/validate_extended.py
       - name: Reproduce full pipeline
         run: python scripts/rebuild.py
+      - name: Generate editable Titanic Power BI
+        run: python scripts/build_powerbi.py
+      - name: Upload Titanic Power BI report
+        uses: actions/upload-artifact@v4
+        with:
+          name: titanic-powerbi
+          path: powerbi/Titanic/
+          if-no-files-found: error

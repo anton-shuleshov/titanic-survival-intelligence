@@ -1,7 +1,7 @@
 // Create separately in Power BI Desktop. FactPassenger at passenger-row grain.
 Passengers = COUNTROWS(FactPassenger)
-Survived = SUM(FactPassenger[survived])
-Survival Rate = DIVIDE([Survived], [Passengers])
+Recorded Survivors = SUM(FactPassenger[survived])
+Survival Rate = DIVIDE([Recorded Survivors], [Passengers])
 Known Age Rate = DIVIDE(COUNT(FactPassenger[age]), [Passengers])
 Cabin Coverage = AVERAGE(FactPassenger[cabin_recorded])
 Passenger Row Fare Sum = SUM(FactPassenger[fare])

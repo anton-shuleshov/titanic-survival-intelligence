@@ -10,6 +10,8 @@ A historical data investigation developed from Inholland R, dplyr and SQL course
 
 [**Interactive geographic map**](https://anton-shuleshov.github.io/titanic-survival-intelligence/map.html) — compare embarkation ports by passenger class, count and observed survival; includes offline geographic geometry and a class-composition comparison.
 
+[**Native Power BI — 10-page editable project**](powerbi/README.md) · [Download build artifact](https://github.com/anton-shuleshov/titanic-survival-intelligence/actions/workflows/data-quality.yml). Includes two embarkation Shape Maps, disconnected ML diagnostics and historical context. Desktop acceptance pending.
+
 ## Selected findings
 - 1,309 passenger records; 500 recorded survivors; 929 distinct ticket labels. Women in first class have 96.5% observed survival versus 49.1% in third class. Small listed families have a higher raw rate, but their adjusted association is inconclusive.
 - Summing recorded fares at passenger grain yields £43,550.49; summing distinct ticket/fare combinations yields £19,312.51. This 2.25× discrepancy demonstrates aggregation risk, not a verified historical revenue figure.
@@ -40,7 +42,7 @@ The original source is required at `data/raw/titanic.txt`. Rebuild executes clea
 | `scripts/rebuild.py` | End-to-end rebuild |
 | `research.Rmd`, `Titanic.Rproj` | Independent RStudio notebook |
 | `data/derived/titanic_local.sqlite` | Local database; use `sql/analysis.sql` and `sql/extended.sql` |
-| `powerbi/` | Prepared tables, DAX, relationships and theme; native Desktop report not built |
+| `powerbi/` | Prepared tables, DAX, base theme, native 10-page PBIP generator and acceptance instructions |
 | `outputs/` | Machine-readable findings and visualizations |
 | `docs/` | Sources, methodology, data dictionary, QA and limitations |
 | `.github/workflows/` | Automated validation and full Python rebuild on GitHub Actions |
@@ -48,4 +50,4 @@ The original source is required at `data/raw/titanic.txt`. Rebuild executes clea
 ## Data and scope
 The primary data are the Inholland teaching extract supplied by the project owner. Historical context uses separate published R aggregates and British inquiry design capacities. See [sources](docs/SOURCES.md) and [methodology](docs/METHODOLOGY.md).
 
-The project owner confirms permission to distribute the supplied teaching data; no independent legal verification is claimed. Native Power BI Desktop and R execution remain unverified. The [first independent GitHub Actions run](https://github.com/anton-shuleshov/titanic-survival-intelligence/actions/runs/47102503989) successfully validated committed outputs and reproduced the full Python pipeline. No complete individual crew manifest or deck plan is included. Original coursework is unchanged.
+The project owner confirms permission to distribute the supplied teaching data; no independent legal verification is claimed. Native Power BI is generated automatically; Desktop rendering and R execution remain unverified. The [first independent GitHub Actions run](https://github.com/anton-shuleshov/titanic-survival-intelligence/actions/runs/47102503989) successfully validated committed outputs and reproduced the full Python pipeline. No complete individual crew manifest or deck plan is included. Original coursework is unchanged.

@@ -1,5 +1,28 @@
-# Power BI local model
+# Titanic | Native Power BI report
 
-Import `data/FactPassenger.csv`, `DimTicket.csv`, `DimClass.csv` from this folder. Set numeric IDs to whole numbers and fare/age to decimal, text labels to text. Relate DimClass[pclass] 1:* FactPassenger[pclass] and DimTicket[ticket_group] 1:* FactPassenger[ticket_group], both single direction. Import all other CSVs as standalone diagnostic tables; do not join holdout summaries to passenger rows. Use measures.dax and the theme below.
+Download the latest successful `titanic-powerbi` artifact from [Research data quality](https://github.com/anton-shuleshov/titanic-survival-intelligence/actions/workflows/data-quality.yml). Extract the complete archive and open `Titanic.pbip` in Power BI Desktop for Windows. The import model embeds CSV snapshots as M binary literals, so refresh does not need internet credentials. This is a fixed research snapshot, not an external live connection.
 
-Suggested pages: (1) Executive overview, (2) Demographics and inequality, (3) Ticket economics, (4) Data quality, (5) Group dynamics, (6) Model diagnostics and historical operations. Use page filters and make denominators visible. Keep historical context separate. Verify total passenger records 1,309; recorded survivors 500; row fare sum £43,550.49; distinct ticket/fare sum £19,312.51 before publication. No native PBIX/PBIP is claimed: these are data, schema, measures and design instructions, not a tested Desktop report. The standalone HTML is fully interactive independently of Power BI.
+## Ten report pages
+
+1. Overview: passenger and survival KPIs, class and sex.
+2. Inequality: age, class, sex and observed survival.
+3. Embarkation maps: two native custom Shape Maps for count and survival. Modern Natural Earth country outlines serve solely as proxies for their respective ports; no claim about nationality or residence. See the [point map](https://anton-shuleshov.github.io/titanic-survival-intelligence/map.html) for approximate port coordinates.
+4. Ticket economics: fare aggregation risk.
+5. Groups & networks: family/ticket size, full-sample network components and conditional randomization.
+6. Data quality: missing age/cabin coverage and outcome differences.
+7. Model validation: grouped CV, ticket-held-out evaluation and imputation sensitivity.
+8. Threshold lab: confusion counts at chosen threshold and frozen calibration summary.
+9. Subgroups & SHAP: accuracy, recall, false-positive rates, denominators and global linear explanations.
+10. Historical context: separate R aggregate groups and lifeboat design capacities vs recorded mentions.
+
+Passenger tables form a star schema: DimClass, DimTicket and DimPort filter FactPassenger. Diagnostic and historical tables are disconnected deliberately; passenger filters must not reweight frozen holdout summaries. The map excludes the two unknown embarkation records; full-sample cards retain them. No names or ticket strings are embedded in the model. The nine original measures retain their formulas, with Survived renamed Recorded Survivors to avoid a column-name collision. Additional measures are built by the generator. See `build_audit.json` for counts.
+
+## Reproduce
+
+From repository root, `python scripts/rebuild.py` reproduces the research. Then `python scripts/build_powerbi.py` creates the editable PBIP. The GitHub workflow executes both and uploads the complete model and report. The generated `powerbi/Titanic/` directory is an artifact, not a committed binary.
+
+## Desktop acceptance
+
+Check 1,309 passengers, 500 recorded survivors, 38.2% observed survival, 929 distinct tickets, £43,550.49 passenger-row fare sum, £19,312.51 distinct ticket/fare sum. Check Cherbourg 270 records, 55.6% survival; select first class and verify 141 / 97 survivors (68.8%). Check holdout AUC 0.783 and accuracy 77.9%; threshold 0.50 counts TN 144, FP 19, FN 39, TP 61. The full report has not yet been opened in Desktop; native rendering, map interaction and DAX execution require owner validation. Save as `Titanic_Beyond_the_Numbers.pbix` only after testing.
+
+Historical aggregates and boat record mentions are not passenger-level joins or occupancy estimates. Model diagnostics are frozen research outputs, not modern operational predictions.
