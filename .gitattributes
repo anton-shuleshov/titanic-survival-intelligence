@@ -1,3 +1,8 @@
 # Generated research report and embedded map data, rebuilt by scripts/rebuild.py.
 /index.html linguist-generated=true
 /assets/port-map-data.js linguist-generated=true
+
+# Analytical queries and R Markdown notebooks retain their actual languages.
+*.sql linguist-language=SQL linguist-detectable=true
+*.Rmd linguist-language=RMarkdown linguist-detectable=true
+*.dax linguist-language=DAX linguist-detectable=true
