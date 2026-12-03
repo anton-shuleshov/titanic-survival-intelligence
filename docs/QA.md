@@ -1,0 +1,7 @@
+# Delivery verification
+
+- Source SHA-256 matches both original course archive raw copies.
+- End-to-end Python rebuild completed all four stages, including local SQLite generation and extended validation; validated outputs confirmed again separately. The enclosing tool command timed out after the final PASS log was printed, so no successful process exit is claimed for that invocation.
+- 1,309 records, 500 outcomes marked survived, 929 labels; 101 thresholds reconcile to the fixed confusion matrix at 0.5. Subgroup and calibration denominators reconcile. Graph nodes/edges, SHAP additivity, fare scenarios, SQL queries and BI relationship keys passed.
+- Chromium executed the standalone HTML via in-memory content (local file navigation blocked by the test environment). All 26 embedded images loaded, navigation targets existed, all interactive controls were exercised, and no JavaScript errors were detected. Widths 1,440 and 390 px tested; mobile document had no horizontal overflow. Actual Safari file opening not independently tested.
+- The R notebook is not executed here: Rscript unavailable. Power BI source tables and DAX supplied, not a native validated report. GitHub Actions template not run remotely. External publisher CSV download failed; exact source equivalence remains unverified. The project owner subsequently confirmed permission to publish the teaching extract. No full crew manifest or verified deck plan included.

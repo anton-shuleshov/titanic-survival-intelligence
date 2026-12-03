@@ -1,0 +1,5 @@
+# Power BI local model
+
+Import `data/FactPassenger.csv`, `DimTicket.csv`, `DimClass.csv` from this folder. Set numeric IDs to whole numbers and fare/age to decimal, text labels to text. Relate DimClass[pclass] 1:* FactPassenger[pclass] and DimTicket[ticket_group] 1:* FactPassenger[ticket_group], both single direction. Import all other CSVs as standalone diagnostic tables; do not join holdout summaries to passenger rows. Use measures.dax and the theme below.
+
+Suggested pages: (1) Executive overview, (2) Demographics and inequality, (3) Ticket economics, (4) Data quality, (5) Group dynamics, (6) Model diagnostics and historical operations. Use page filters and make denominators visible. Keep historical context separate. Verify total passenger records 1,309; recorded survivors 500; row fare sum £43,550.49; distinct ticket/fare sum £19,312.51 before publication. No native PBIX/PBIP is claimed: these are data, schema, measures and design instructions, not a tested Desktop report. The standalone HTML is fully interactive independently of Power BI.

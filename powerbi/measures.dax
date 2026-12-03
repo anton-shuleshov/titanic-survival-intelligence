@@ -1,0 +1,11 @@
+// Create separately in Power BI Desktop. FactPassenger at passenger-row grain.
+Passengers = COUNTROWS(FactPassenger)
+Survived = SUM(FactPassenger[survived])
+Survival Rate = DIVIDE([Survived], [Passengers])
+Known Age Rate = DIVIDE(COUNT(FactPassenger[age]), [Passengers])
+Cabin Coverage = AVERAGE(FactPassenger[cabin_recorded])
+Passenger Row Fare Sum = SUM(FactPassenger[fare])
+Ticket Fare Min Scenario = SUMX(VALUES(FactPassenger[ticket_group]), CALCULATE(MIN(FactPassenger[fare])))
+Ticket Fare Max Scenario = SUMX(VALUES(FactPassenger[ticket_group]), CALCULATE(MAX(FactPassenger[fare])))
+Distinct Ticket Fare Scenario = SUMX(SUMMARIZE(FILTER(FactPassenger, NOT ISBLANK(FactPassenger[fare])), FactPassenger[ticket_group], FactPassenger[fare]), FactPassenger[fare])
+// All fare scenarios reflect current filter context, not audited revenue.

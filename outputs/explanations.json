@@ -1,0 +1,38 @@
+[
+  {
+    "label": "Holdout score percentile 10",
+    "probability": 0.03763871911538003,
+    "base_log_odds": -0.5627869117270433,
+    "contributions": {
+      "Age": -1.2620996602647376,
+      "Family": 0.49326878515911987,
+      "Fare and ticket": -0.28569121960032506,
+      "Sex and class": -1.4102535779526164,
+      "Embarkation": -0.21379406337344148
+    }
+  },
+  {
+    "label": "Holdout score percentile 50",
+    "probability": 0.17710871691362737,
+    "base_log_odds": -0.5627869117270433,
+    "contributions": {
+      "Age": 0.5905015125386279,
+      "Family": -0.19209205659995943,
+      "Fare and ticket": 0.2837278736179356,
+      "Sex and class": -1.4416166842229492,
+      "Embarkation": -0.21379406337344148
+    }
+  },
+  {
+    "label": "Holdout score percentile 90",
+    "probability": 0.9429378246140088,
+    "base_log_odds": -0.5627869117270433,
+    "contributions": {
+      "Age": -0.8651136946640163,
+      "Family": 0.6445318737937045,
+      "Fare and ticket": -0.02116817681339778,
+      "Sex and class": 3.8231898500486188,
+      "Embarkation": -0.21379406337344148
+    }
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "row_sum": 43550.4869,
+  "ticket_fare_sum": 19312.507700000002,
+  "ticket_min_sum": 19302.6619,
+  "ticket_max_sum": 19303.291,
+  "conflicting_ticket_fares": 1,
+  "known_fare_rows": 1308,
+  "zero_fares": 17
+}

@@ -1,0 +1,10 @@
+{
+  "pairs": 721,
+  "shared_ticket_groups": 216,
+  "observed_concordance": 0.7447988904299584,
+  "permutation_mean": 0.5724318076745261,
+  "null_95_low": 0.5353675450762829,
+  "null_95_high": 0.6130374479889042,
+  "p_one_sided": 0.0003332222592469177,
+  "permutations": 3000
+}

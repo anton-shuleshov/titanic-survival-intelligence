@@ -1,0 +1,903 @@
+component,size,survived,edges,classes,outcome
+1,12,5,34,"1,2,3",Mixed
+2,11,0,55,3,None survived
+3,8,6,28,3,Mixed
+4,8,0,28,3,None survived
+5,7,6,21,1,Mixed
+6,7,0,21,2,None survived
+7,7,0,21,3,None survived
+8,7,3,21,3,Mixed
+9,7,0,21,3,None survived
+10,6,3,15,1,Mixed
+11,6,4,15,1,Mixed
+12,6,0,15,3,None survived
+13,6,0,15,3,None survived
+14,5,3,10,1,Mixed
+15,5,5,10,1,All survived
+16,5,4,8,1,Mixed
+17,5,2,10,1,Mixed
+18,5,4,7,1,Mixed
+19,5,3,10,2,Mixed
+20,5,0,10,3,None survived
+21,5,0,10,3,None survived
+22,5,0,10,3,None survived
+23,5,3,10,3,Mixed
+24,4,4,6,1,All survived
+25,4,1,6,1,Mixed
+26,4,3,6,1,Mixed
+27,4,3,6,1,Mixed
+28,4,4,6,1,All survived
+29,4,3,6,1,Mixed
+30,4,2,6,1,Mixed
+31,4,2,6,2,Mixed
+32,4,4,6,2,All survived
+33,4,4,6,2,All survived
+34,4,3,6,2,Mixed
+35,4,3,6,2,Mixed
+36,4,2,6,2,Mixed
+37,4,3,6,2,Mixed
+38,4,4,6,3,All survived
+39,4,3,6,3,Mixed
+40,4,1,6,3,Mixed
+41,4,0,6,3,None survived
+42,3,3,3,1,All survived
+43,3,3,3,1,All survived
+44,3,2,3,1,Mixed
+45,3,2,3,1,Mixed
+46,3,3,3,1,All survived
+47,3,2,3,1,Mixed
+48,3,3,3,1,All survived
+49,3,2,3,1,Mixed
+50,3,3,3,1,All survived
+51,3,2,3,1,Mixed
+52,3,3,3,1,All survived
+53,3,2,3,1,Mixed
+54,3,2,3,1,Mixed
+55,3,2,3,1,Mixed
+56,3,2,3,1,Mixed
+57,3,2,3,2,Mixed
+58,3,3,3,2,All survived
+59,3,0,3,2,None survived
+60,3,2,3,2,Mixed
+61,3,0,3,2,None survived
+62,3,2,3,2,Mixed
+63,3,2,3,2,Mixed
+64,3,2,3,2,Mixed
+65,3,3,3,2,All survived
+66,3,2,3,2,Mixed
+67,3,3,3,2,All survived
+68,3,3,3,2,All survived
+69,3,3,3,2,All survived
+70,3,1,3,3,Mixed
+71,3,0,3,3,None survived
+72,3,0,3,3,None survived
+73,3,3,3,3,All survived
+74,3,0,3,3,None survived
+75,3,0,3,3,None survived
+76,3,2,3,3,Mixed
+77,3,3,3,3,All survived
+78,3,3,3,3,All survived
+79,3,3,3,3,All survived
+80,3,1,3,3,Mixed
+81,3,3,3,3,All survived
+82,3,3,3,3,All survived
+83,3,0,3,3,None survived
+84,3,0,3,3,None survived
+85,3,0,3,3,None survived
+86,3,3,3,3,All survived
+87,3,0,3,3,None survived
+88,3,0,3,3,None survived
+89,2,2,1,1,All survived
+90,2,2,1,1,All survived
+91,2,0,1,1,None survived
+92,2,2,1,1,All survived
+93,2,2,1,1,All survived
+94,2,2,1,1,All survived
+95,2,2,1,1,All survived
+96,2,1,1,1,Mixed
+97,2,2,1,1,All survived
+98,2,0,1,1,None survived
+99,2,1,1,1,Mixed
+100,2,2,1,1,All survived
+101,2,1,1,1,Mixed
+102,2,0,1,1,None survived
+103,2,1,1,1,Mixed
+104,2,1,1,1,Mixed
+105,2,1,1,1,Mixed
+106,2,2,1,1,All survived
+107,2,2,1,1,All survived
+108,2,2,1,1,All survived
+109,2,2,1,1,All survived
+110,2,2,1,1,All survived
+111,2,2,1,1,All survived
+112,2,1,1,1,Mixed
+113,2,1,1,1,Mixed
+114,2,2,1,1,All survived
+115,2,0,1,1,None survived
+116,2,2,1,1,All survived
+117,2,2,1,1,All survived
+118,2,2,1,1,All survived
+119,2,0,1,1,None survived
+120,2,1,1,1,Mixed
+121,2,2,1,1,All survived
+122,2,1,1,1,Mixed
+123,2,2,1,1,All survived
+124,2,2,1,1,All survived
+125,2,1,1,1,Mixed
+126,2,2,1,1,All survived
+127,2,0,1,1,None survived
+128,2,2,1,1,All survived
+129,2,2,1,1,All survived
+130,2,1,1,1,Mixed
+131,2,1,1,1,Mixed
+132,2,1,1,1,Mixed
+133,2,1,1,1,Mixed
+134,2,1,1,1,Mixed
+135,2,1,1,1,Mixed
+136,2,1,1,1,Mixed
+137,2,1,1,1,Mixed
+138,2,1,1,1,Mixed
+139,2,2,1,1,All survived
+140,2,2,1,1,All survived
+141,2,2,1,1,All survived
+142,2,1,1,1,Mixed
+143,2,0,1,1,None survived
+144,2,1,1,1,Mixed
+145,2,1,1,2,Mixed
+146,2,1,1,2,Mixed
+147,2,2,1,2,All survived
+148,2,0,1,2,None survived
+149,2,1,1,2,Mixed
+150,2,2,1,2,All survived
+151,2,0,1,2,None survived
+152,2,0,1,2,None survived
+153,2,2,1,2,All survived
+154,2,1,1,2,Mixed
+155,2,0,1,2,None survived
+156,2,1,1,2,Mixed
+157,2,2,1,2,All survived
+158,2,0,1,2,None survived
+159,2,1,1,2,Mixed
+160,2,0,1,2,None survived
+161,2,0,1,2,None survived
+162,2,0,1,2,None survived
+163,2,2,1,2,All survived
+164,2,2,1,2,All survived
+165,2,1,1,2,Mixed
+166,2,0,1,2,None survived
+167,2,1,1,2,Mixed
+168,2,1,1,2,Mixed
+169,2,0,1,2,None survived
+170,2,1,1,2,Mixed
+171,2,0,1,2,None survived
+172,2,2,1,2,All survived
+173,2,1,1,2,Mixed
+174,2,1,1,2,Mixed
+175,2,2,1,2,All survived
+176,2,1,1,2,Mixed
+177,2,1,1,2,Mixed
+178,2,0,1,2,None survived
+179,2,1,1,2,Mixed
+180,2,2,1,2,All survived
+181,2,1,1,2,Mixed
+182,2,2,1,3,All survived
+183,2,1,1,3,Mixed
+184,2,0,1,3,None survived
+185,2,0,1,3,None survived
+186,2,1,1,3,Mixed
+187,2,0,1,3,None survived
+188,2,0,1,3,None survived
+189,2,0,1,3,None survived
+190,2,0,1,3,None survived
+191,2,0,1,3,None survived
+192,2,1,1,3,Mixed
+193,2,1,1,3,Mixed
+194,2,2,1,3,All survived
+195,2,2,1,3,All survived
+196,2,1,1,3,Mixed
+197,2,0,1,3,None survived
+198,2,0,1,3,None survived
+199,2,0,1,3,None survived
+200,2,1,1,3,Mixed
+201,2,1,1,3,Mixed
+202,2,2,1,3,All survived
+203,2,2,1,3,All survived
+204,2,0,1,3,None survived
+205,2,0,1,3,None survived
+206,2,0,1,3,None survived
+207,2,0,1,3,None survived
+208,2,0,1,3,None survived
+209,2,1,1,3,Mixed
+210,2,0,1,3,None survived
+211,2,2,1,3,All survived
+212,2,2,1,3,All survived
+213,2,2,1,3,All survived
+214,2,1,1,3,Mixed
+215,2,0,1,3,None survived
+216,2,0,1,3,None survived
+217,2,2,1,3,All survived
+218,2,1,1,3,Mixed
+219,2,0,1,3,None survived
+220,2,0,1,3,None survived
+221,2,1,1,3,Mixed
+222,2,0,1,3,None survived
+223,1,1,0,1,All survived
+224,1,0,0,1,None survived
+225,1,0,0,1,None survived
+226,1,1,0,1,All survived
+227,1,0,0,1,None survived
+228,1,1,0,1,All survived
+229,1,0,0,1,None survived
+230,1,0,0,1,None survived
+231,1,1,0,1,All survived
+232,1,1,0,1,All survived
+233,1,0,0,1,None survived
+234,1,1,0,1,All survived
+235,1,0,0,1,None survived
+236,1,0,0,1,None survived
+237,1,0,0,1,None survived
+238,1,1,0,1,All survived
+239,1,0,0,1,None survived
+240,1,1,0,1,All survived
+241,1,0,0,1,None survived
+242,1,1,0,1,All survived
+243,1,1,0,1,All survived
+244,1,0,0,1,None survived
+245,1,0,0,1,None survived
+246,1,0,0,1,None survived
+247,1,1,0,1,All survived
+248,1,1,0,1,All survived
+249,1,1,0,1,All survived
+250,1,1,0,1,All survived
+251,1,0,0,1,None survived
+252,1,0,0,1,None survived
+253,1,1,0,1,All survived
+254,1,0,0,1,None survived
+255,1,0,0,1,None survived
+256,1,1,0,1,All survived
+257,1,1,0,1,All survived
+258,1,0,0,1,None survived
+259,1,0,0,1,None survived
+260,1,1,0,1,All survived
+261,1,1,0,1,All survived
+262,1,0,0,1,None survived
+263,1,1,0,1,All survived
+264,1,0,0,1,None survived
+265,1,0,0,1,None survived
+266,1,1,0,1,All survived
+267,1,0,0,1,None survived
+268,1,0,0,1,None survived
+269,1,0,0,1,None survived
+270,1,0,0,1,None survived
+271,1,0,0,1,None survived
+272,1,0,0,1,None survived
+273,1,0,0,1,None survived
+274,1,1,0,1,All survived
+275,1,0,0,1,None survived
+276,1,0,0,1,None survived
+277,1,1,0,1,All survived
+278,1,1,0,1,All survived
+279,1,0,0,1,None survived
+280,1,0,0,1,None survived
+281,1,0,0,1,None survived
+282,1,1,0,1,All survived
+283,1,0,0,1,None survived
+284,1,1,0,1,All survived
+285,1,0,0,1,None survived
+286,1,0,0,1,None survived
+287,1,1,0,1,All survived
+288,1,0,0,1,None survived
+289,1,1,0,1,All survived
+290,1,0,0,1,None survived
+291,1,1,0,1,All survived
+292,1,0,0,1,None survived
+293,1,1,0,1,All survived
+294,1,0,0,1,None survived
+295,1,0,0,1,None survived
+296,1,1,0,1,All survived
+297,1,1,0,1,All survived
+298,1,1,0,1,All survived
+299,1,1,0,1,All survived
+300,1,0,0,1,None survived
+301,1,0,0,1,None survived
+302,1,0,0,1,None survived
+303,1,1,0,1,All survived
+304,1,0,0,1,None survived
+305,1,0,0,1,None survived
+306,1,0,0,1,None survived
+307,1,1,0,1,All survived
+308,1,0,0,1,None survived
+309,1,0,0,1,None survived
+310,1,0,0,1,None survived
+311,1,0,0,1,None survived
+312,1,1,0,1,All survived
+313,1,0,0,1,None survived
+314,1,0,0,1,None survived
+315,1,0,0,2,None survived
+316,1,0,0,2,None survived
+317,1,0,0,2,None survived
+318,1,0,0,2,None survived
+319,1,0,0,2,None survived
+320,1,0,0,2,None survived
+321,1,0,0,2,None survived
+322,1,0,0,2,None survived
+323,1,1,0,2,All survived
+324,1,1,0,2,All survived
+325,1,0,0,2,None survived
+326,1,0,0,2,None survived
+327,1,0,0,2,None survived
+328,1,0,0,2,None survived
+329,1,1,0,2,All survived
+330,1,0,0,2,None survived
+331,1,0,0,2,None survived
+332,1,1,0,2,All survived
+333,1,0,0,2,None survived
+334,1,0,0,2,None survived
+335,1,0,0,2,None survived
+336,1,0,0,2,None survived
+337,1,1,0,2,All survived
+338,1,0,0,2,None survived
+339,1,0,0,2,None survived
+340,1,1,0,2,All survived
+341,1,0,0,2,None survived
+342,1,1,0,2,All survived
+343,1,1,0,2,All survived
+344,1,0,0,2,None survived
+345,1,0,0,2,None survived
+346,1,0,0,2,None survived
+347,1,0,0,2,None survived
+348,1,0,0,2,None survived
+349,1,0,0,2,None survived
+350,1,0,0,2,None survived
+351,1,1,0,2,All survived
+352,1,0,0,2,None survived
+353,1,0,0,2,None survived
+354,1,0,0,2,None survived
+355,1,0,0,2,None survived
+356,1,0,0,2,None survived
+357,1,0,0,2,None survived
+358,1,0,0,2,None survived
+359,1,0,0,2,None survived
+360,1,0,0,2,None survived
+361,1,0,0,2,None survived
+362,1,1,0,2,All survived
+363,1,0,0,2,None survived
+364,1,1,0,2,All survived
+365,1,0,0,2,None survived
+366,1,0,0,2,None survived
+367,1,0,0,2,None survived
+368,1,0,0,2,None survived
+369,1,1,0,2,All survived
+370,1,0,0,2,None survived
+371,1,1,0,2,All survived
+372,1,0,0,2,None survived
+373,1,0,0,2,None survived
+374,1,0,0,2,None survived
+375,1,1,0,2,All survived
+376,1,0,0,2,None survived
+377,1,0,0,2,None survived
+378,1,0,0,2,None survived
+379,1,0,0,2,None survived
+380,1,1,0,2,All survived
+381,1,0,0,2,None survived
+382,1,0,0,2,None survived
+383,1,0,0,2,None survived
+384,1,0,0,2,None survived
+385,1,0,0,2,None survived
+386,1,0,0,2,None survived
+387,1,0,0,2,None survived
+388,1,1,0,2,All survived
+389,1,0,0,2,None survived
+390,1,0,0,2,None survived
+391,1,0,0,2,None survived
+392,1,0,0,2,None survived
+393,1,0,0,2,None survived
+394,1,0,0,2,None survived
+395,1,0,0,2,None survived
+396,1,1,0,2,All survived
+397,1,0,0,2,None survived
+398,1,1,0,2,All survived
+399,1,1,0,2,All survived
+400,1,0,0,2,None survived
+401,1,1,0,2,All survived
+402,1,0,0,2,None survived
+403,1,0,0,2,None survived
+404,1,0,0,2,None survived
+405,1,0,0,2,None survived
+406,1,1,0,2,All survived
+407,1,1,0,2,All survived
+408,1,0,0,2,None survived
+409,1,0,0,2,None survived
+410,1,1,0,2,All survived
+411,1,0,0,2,None survived
+412,1,1,0,2,All survived
+413,1,0,0,2,None survived
+414,1,1,0,2,All survived
+415,1,0,0,2,None survived
+416,1,0,0,2,None survived
+417,1,1,0,2,All survived
+418,1,1,0,2,All survived
+419,1,0,0,2,None survived
+420,1,1,0,2,All survived
+421,1,0,0,2,None survived
+422,1,1,0,2,All survived
+423,1,0,0,2,None survived
+424,1,0,0,2,None survived
+425,1,0,0,2,None survived
+426,1,1,0,2,All survived
+427,1,0,0,2,None survived
+428,1,1,0,2,All survived
+429,1,0,0,2,None survived
+430,1,0,0,2,None survived
+431,1,0,0,2,None survived
+432,1,0,0,2,None survived
+433,1,0,0,2,None survived
+434,1,1,0,2,All survived
+435,1,1,0,2,All survived
+436,1,1,0,2,All survived
+437,1,0,0,2,None survived
+438,1,0,0,3,None survived
+439,1,1,0,3,All survived
+440,1,1,0,3,All survived
+441,1,1,0,3,All survived
+442,1,0,0,3,None survived
+443,1,0,0,3,None survived
+444,1,0,0,3,None survived
+445,1,0,0,3,None survived
+446,1,0,0,3,None survived
+447,1,0,0,3,None survived
+448,1,0,0,3,None survived
+449,1,0,0,3,None survived
+450,1,0,0,3,None survived
+451,1,1,0,3,All survived
+452,1,1,0,3,All survived
+453,1,0,0,3,None survived
+454,1,1,0,3,All survived
+455,1,0,0,3,None survived
+456,1,0,0,3,None survived
+457,1,0,0,3,None survived
+458,1,0,0,3,None survived
+459,1,0,0,3,None survived
+460,1,1,0,3,All survived
+461,1,1,0,3,All survived
+462,1,0,0,3,None survived
+463,1,0,0,3,None survived
+464,1,0,0,3,None survived
+465,1,0,0,3,None survived
+466,1,1,0,3,All survived
+467,1,0,0,3,None survived
+468,1,1,0,3,All survived
+469,1,0,0,3,None survived
+470,1,0,0,3,None survived
+471,1,1,0,3,All survived
+472,1,0,0,3,None survived
+473,1,0,0,3,None survived
+474,1,0,0,3,None survived
+475,1,0,0,3,None survived
+476,1,0,0,3,None survived
+477,1,0,0,3,None survived
+478,1,0,0,3,None survived
+479,1,0,0,3,None survived
+480,1,0,0,3,None survived
+481,1,0,0,3,None survived
+482,1,0,0,3,None survived
+483,1,0,0,3,None survived
+484,1,1,0,3,All survived
+485,1,0,0,3,None survived
+486,1,0,0,3,None survived
+487,1,0,0,3,None survived
+488,1,0,0,3,None survived
+489,1,0,0,3,None survived
+490,1,0,0,3,None survived
+491,1,1,0,3,All survived
+492,1,0,0,3,None survived
+493,1,0,0,3,None survived
+494,1,0,0,3,None survived
+495,1,0,0,3,None survived
+496,1,0,0,3,None survived
+497,1,0,0,3,None survived
+498,1,0,0,3,None survived
+499,1,0,0,3,None survived
+500,1,0,0,3,None survived
+501,1,0,0,3,None survived
+502,1,0,0,3,None survived
+503,1,0,0,3,None survived
+504,1,0,0,3,None survived
+505,1,1,0,3,All survived
+506,1,0,0,3,None survived
+507,1,0,0,3,None survived
+508,1,0,0,3,None survived
+509,1,0,0,3,None survived
+510,1,0,0,3,None survived
+511,1,0,0,3,None survived
+512,1,1,0,3,All survived
+513,1,0,0,3,None survived
+514,1,0,0,3,None survived
+515,1,0,0,3,None survived
+516,1,0,0,3,None survived
+517,1,0,0,3,None survived
+518,1,1,0,3,All survived
+519,1,0,0,3,None survived
+520,1,0,0,3,None survived
+521,1,0,0,3,None survived
+522,1,0,0,3,None survived
+523,1,0,0,3,None survived
+524,1,0,0,3,None survived
+525,1,0,0,3,None survived
+526,1,0,0,3,None survived
+527,1,0,0,3,None survived
+528,1,0,0,3,None survived
+529,1,0,0,3,None survived
+530,1,1,0,3,All survived
+531,1,0,0,3,None survived
+532,1,0,0,3,None survived
+533,1,1,0,3,All survived
+534,1,1,0,3,All survived
+535,1,0,0,3,None survived
+536,1,0,0,3,None survived
+537,1,0,0,3,None survived
+538,1,0,0,3,None survived
+539,1,1,0,3,All survived
+540,1,0,0,3,None survived
+541,1,0,0,3,None survived
+542,1,0,0,3,None survived
+543,1,0,0,3,None survived
+544,1,0,0,3,None survived
+545,1,0,0,3,None survived
+546,1,1,0,3,All survived
+547,1,0,0,3,None survived
+548,1,0,0,3,None survived
+549,1,0,0,3,None survived
+550,1,0,0,3,None survived
+551,1,0,0,3,None survived
+552,1,1,0,3,All survived
+553,1,0,0,3,None survived
+554,1,1,0,3,All survived
+555,1,0,0,3,None survived
+556,1,0,0,3,None survived
+557,1,1,0,3,All survived
+558,1,0,0,3,None survived
+559,1,0,0,3,None survived
+560,1,0,0,3,None survived
+561,1,0,0,3,None survived
+562,1,0,0,3,None survived
+563,1,0,0,3,None survived
+564,1,0,0,3,None survived
+565,1,0,0,3,None survived
+566,1,0,0,3,None survived
+567,1,0,0,3,None survived
+568,1,1,0,3,All survived
+569,1,0,0,3,None survived
+570,1,0,0,3,None survived
+571,1,0,0,3,None survived
+572,1,0,0,3,None survived
+573,1,0,0,3,None survived
+574,1,0,0,3,None survived
+575,1,0,0,3,None survived
+576,1,0,0,3,None survived
+577,1,0,0,3,None survived
+578,1,0,0,3,None survived
+579,1,0,0,3,None survived
+580,1,0,0,3,None survived
+581,1,1,0,3,All survived
+582,1,1,0,3,All survived
+583,1,0,0,3,None survived
+584,1,0,0,3,None survived
+585,1,0,0,3,None survived
+586,1,0,0,3,None survived
+587,1,0,0,3,None survived
+588,1,0,0,3,None survived
+589,1,0,0,3,None survived
+590,1,0,0,3,None survived
+591,1,0,0,3,None survived
+592,1,0,0,3,None survived
+593,1,0,0,3,None survived
+594,1,0,0,3,None survived
+595,1,0,0,3,None survived
+596,1,0,0,3,None survived
+597,1,0,0,3,None survived
+598,1,0,0,3,None survived
+599,1,0,0,3,None survived
+600,1,0,0,3,None survived
+601,1,0,0,3,None survived
+602,1,1,0,3,All survived
+603,1,1,0,3,All survived
+604,1,0,0,3,None survived
+605,1,1,0,3,All survived
+606,1,0,0,3,None survived
+607,1,1,0,3,All survived
+608,1,0,0,3,None survived
+609,1,0,0,3,None survived
+610,1,0,0,3,None survived
+611,1,0,0,3,None survived
+612,1,1,0,3,All survived
+613,1,0,0,3,None survived
+614,1,1,0,3,All survived
+615,1,1,0,3,All survived
+616,1,0,0,3,None survived
+617,1,0,0,3,None survived
+618,1,0,0,3,None survived
+619,1,0,0,3,None survived
+620,1,0,0,3,None survived
+621,1,1,0,3,All survived
+622,1,1,0,3,All survived
+623,1,0,0,3,None survived
+624,1,0,0,3,None survived
+625,1,0,0,3,None survived
+626,1,0,0,3,None survived
+627,1,1,0,3,All survived
+628,1,1,0,3,All survived
+629,1,0,0,3,None survived
+630,1,1,0,3,All survived
+631,1,0,0,3,None survived
+632,1,0,0,3,None survived
+633,1,0,0,3,None survived
+634,1,0,0,3,None survived
+635,1,0,0,3,None survived
+636,1,0,0,3,None survived
+637,1,1,0,3,All survived
+638,1,0,0,3,None survived
+639,1,0,0,3,None survived
+640,1,0,0,3,None survived
+641,1,1,0,3,All survived
+642,1,0,0,3,None survived
+643,1,0,0,3,None survived
+644,1,0,0,3,None survived
+645,1,1,0,3,All survived
+646,1,0,0,3,None survived
+647,1,0,0,3,None survived
+648,1,0,0,3,None survived
+649,1,0,0,3,None survived
+650,1,0,0,3,None survived
+651,1,0,0,3,None survived
+652,1,1,0,3,All survived
+653,1,1,0,3,All survived
+654,1,0,0,3,None survived
+655,1,0,0,3,None survived
+656,1,1,0,3,All survived
+657,1,0,0,3,None survived
+658,1,0,0,3,None survived
+659,1,0,0,3,None survived
+660,1,0,0,3,None survived
+661,1,0,0,3,None survived
+662,1,0,0,3,None survived
+663,1,0,0,3,None survived
+664,1,0,0,3,None survived
+665,1,0,0,3,None survived
+666,1,0,0,3,None survived
+667,1,1,0,3,All survived
+668,1,0,0,3,None survived
+669,1,0,0,3,None survived
+670,1,0,0,3,None survived
+671,1,0,0,3,None survived
+672,1,1,0,3,All survived
+673,1,0,0,3,None survived
+674,1,0,0,3,None survived
+675,1,0,0,3,None survived
+676,1,0,0,3,None survived
+677,1,0,0,3,None survived
+678,1,1,0,3,All survived
+679,1,0,0,3,None survived
+680,1,0,0,3,None survived
+681,1,0,0,3,None survived
+682,1,0,0,3,None survived
+683,1,1,0,3,All survived
+684,1,0,0,3,None survived
+685,1,1,0,3,All survived
+686,1,1,0,3,All survived
+687,1,0,0,3,None survived
+688,1,0,0,3,None survived
+689,1,1,0,3,All survived
+690,1,1,0,3,All survived
+691,1,0,0,3,None survived
+692,1,0,0,3,None survived
+693,1,0,0,3,None survived
+694,1,0,0,3,None survived
+695,1,0,0,3,None survived
+696,1,1,0,3,All survived
+697,1,0,0,3,None survived
+698,1,1,0,3,All survived
+699,1,0,0,3,None survived
+700,1,0,0,3,None survived
+701,1,1,0,3,All survived
+702,1,0,0,3,None survived
+703,1,1,0,3,All survived
+704,1,1,0,3,All survived
+705,1,1,0,3,All survived
+706,1,1,0,3,All survived
+707,1,1,0,3,All survived
+708,1,0,0,3,None survived
+709,1,0,0,3,None survived
+710,1,0,0,3,None survived
+711,1,0,0,3,None survived
+712,1,0,0,3,None survived
+713,1,0,0,3,None survived
+714,1,0,0,3,None survived
+715,1,1,0,3,All survived
+716,1,0,0,3,None survived
+717,1,0,0,3,None survived
+718,1,0,0,3,None survived
+719,1,0,0,3,None survived
+720,1,0,0,3,None survived
+721,1,1,0,3,All survived
+722,1,0,0,3,None survived
+723,1,0,0,3,None survived
+724,1,0,0,3,None survived
+725,1,0,0,3,None survived
+726,1,1,0,3,All survived
+727,1,1,0,3,All survived
+728,1,0,0,3,None survived
+729,1,1,0,3,All survived
+730,1,1,0,3,All survived
+731,1,0,0,3,None survived
+732,1,0,0,3,None survived
+733,1,0,0,3,None survived
+734,1,1,0,3,All survived
+735,1,0,0,3,None survived
+736,1,0,0,3,None survived
+737,1,0,0,3,None survived
+738,1,0,0,3,None survived
+739,1,0,0,3,None survived
+740,1,0,0,3,None survived
+741,1,0,0,3,None survived
+742,1,1,0,3,All survived
+743,1,1,0,3,All survived
+744,1,0,0,3,None survived
+745,1,0,0,3,None survived
+746,1,1,0,3,All survived
+747,1,0,0,3,None survived
+748,1,0,0,3,None survived
+749,1,1,0,3,All survived
+750,1,0,0,3,None survived
+751,1,0,0,3,None survived
+752,1,0,0,3,None survived
+753,1,0,0,3,None survived
+754,1,0,0,3,None survived
+755,1,0,0,3,None survived
+756,1,0,0,3,None survived
+757,1,1,0,3,All survived
+758,1,1,0,3,All survived
+759,1,1,0,3,All survived
+760,1,1,0,3,All survived
+761,1,1,0,3,All survived
+762,1,1,0,3,All survived
+763,1,0,0,3,None survived
+764,1,0,0,3,None survived
+765,1,0,0,3,None survived
+766,1,0,0,3,None survived
+767,1,1,0,3,All survived
+768,1,0,0,3,None survived
+769,1,0,0,3,None survived
+770,1,0,0,3,None survived
+771,1,0,0,3,None survived
+772,1,1,0,3,All survived
+773,1,0,0,3,None survived
+774,1,0,0,3,None survived
+775,1,0,0,3,None survived
+776,1,0,0,3,None survived
+777,1,0,0,3,None survived
+778,1,0,0,3,None survived
+779,1,0,0,3,None survived
+780,1,0,0,3,None survived
+781,1,0,0,3,None survived
+782,1,0,0,3,None survived
+783,1,1,0,3,All survived
+784,1,0,0,3,None survived
+785,1,0,0,3,None survived
+786,1,0,0,3,None survived
+787,1,0,0,3,None survived
+788,1,0,0,3,None survived
+789,1,0,0,3,None survived
+790,1,0,0,3,None survived
+791,1,1,0,3,All survived
+792,1,0,0,3,None survived
+793,1,0,0,3,None survived
+794,1,0,0,3,None survived
+795,1,0,0,3,None survived
+796,1,0,0,3,None survived
+797,1,0,0,3,None survived
+798,1,0,0,3,None survived
+799,1,0,0,3,None survived
+800,1,0,0,3,None survived
+801,1,0,0,3,None survived
+802,1,1,0,3,All survived
+803,1,0,0,3,None survived
+804,1,0,0,3,None survived
+805,1,1,0,3,All survived
+806,1,0,0,3,None survived
+807,1,0,0,3,None survived
+808,1,1,0,3,All survived
+809,1,0,0,3,None survived
+810,1,0,0,3,None survived
+811,1,0,0,3,None survived
+812,1,0,0,3,None survived
+813,1,0,0,3,None survived
+814,1,0,0,3,None survived
+815,1,0,0,3,None survived
+816,1,1,0,3,All survived
+817,1,0,0,3,None survived
+818,1,1,0,3,All survived
+819,1,0,0,3,None survived
+820,1,0,0,3,None survived
+821,1,0,0,3,None survived
+822,1,0,0,3,None survived
+823,1,0,0,3,None survived
+824,1,1,0,3,All survived
+825,1,1,0,3,All survived
+826,1,0,0,3,None survived
+827,1,0,0,3,None survived
+828,1,0,0,3,None survived
+829,1,0,0,3,None survived
+830,1,0,0,3,None survived
+831,1,0,0,3,None survived
+832,1,1,0,3,All survived
+833,1,0,0,3,None survived
+834,1,0,0,3,None survived
+835,1,0,0,3,None survived
+836,1,0,0,3,None survived
+837,1,1,0,3,All survived
+838,1,0,0,3,None survived
+839,1,0,0,3,None survived
+840,1,0,0,3,None survived
+841,1,0,0,3,None survived
+842,1,0,0,3,None survived
+843,1,1,0,3,All survived
+844,1,0,0,3,None survived
+845,1,0,0,3,None survived
+846,1,0,0,3,None survived
+847,1,0,0,3,None survived
+848,1,1,0,3,All survived
+849,1,0,0,3,None survived
+850,1,1,0,3,All survived
+851,1,1,0,3,All survived
+852,1,0,0,3,None survived
+853,1,0,0,3,None survived
+854,1,1,0,3,All survived
+855,1,0,0,3,None survived
+856,1,1,0,3,All survived
+857,1,0,0,3,None survived
+858,1,0,0,3,None survived
+859,1,0,0,3,None survived
+860,1,0,0,3,None survived
+861,1,0,0,3,None survived
+862,1,0,0,3,None survived
+863,1,0,0,3,None survived
+864,1,0,0,3,None survived
+865,1,0,0,3,None survived
+866,1,0,0,3,None survived
+867,1,0,0,3,None survived
+868,1,0,0,3,None survived
+869,1,0,0,3,None survived
+870,1,1,0,3,All survived
+871,1,1,0,3,All survived
+872,1,0,0,3,None survived
+873,1,0,0,3,None survived
+874,1,0,0,3,None survived
+875,1,0,0,3,None survived
+876,1,0,0,3,None survived
+877,1,1,0,3,All survived
+878,1,0,0,3,None survived
+879,1,0,0,3,None survived
+880,1,0,0,3,None survived
+881,1,0,0,3,None survived
+882,1,0,0,3,None survived
+883,1,0,0,3,None survived
+884,1,0,0,3,None survived
+885,1,0,0,3,None survived
+886,1,1,0,3,All survived
+887,1,0,0,3,None survived
+888,1,0,0,3,None survived
+889,1,0,0,3,None survived
+890,1,1,0,3,All survived
+891,1,0,0,3,None survived
+892,1,0,0,3,None survived
+893,1,0,0,3,None survived
+894,1,0,0,3,None survived
+895,1,0,0,3,None survived
+896,1,0,0,3,None survived
+897,1,0,0,3,None survived
+898,1,0,0,3,None survived
+899,1,0,0,3,None survived
+900,1,0,0,3,None survived
+901,1,0,0,3,None survived
+902,1,0,0,3,None survived

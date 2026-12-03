@@ -1,0 +1,6 @@
+{
+  "n": 1046,
+  "groups": 732,
+  "formula": "survived ~ C(pclass)*C(sex) + age10 + C(family_band, Treatment(reference=\"No listed relatives\"))",
+  "converged": true
+}

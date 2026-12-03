@@ -1,0 +1,45 @@
+{
+  "selected_model": "Logistic regression",
+  "selection_metric": "training group CV mean ROC-AUC",
+  "train_n": 1046,
+  "test_n": 263,
+  "train_ticket_groups": 752,
+  "test_ticket_groups": 177,
+  "ticket_overlap": 0,
+  "random_cv_auc_selected": 0.8700355545617173,
+  "test_auc": 0.7826687116564417,
+  "test_auc_cluster_bootstrap_95": [
+    0.6716195403512477,
+    0.8745760582010581
+  ],
+  "test_accuracy": 0.779467680608365,
+  "test_precision": 0.7625,
+  "test_recall": 0.61,
+  "test_f1": 0.6777777777777778,
+  "test_brier": 0.1613791985654996,
+  "confusion_matrix": [
+    [
+      144,
+      19
+    ],
+    [
+      39,
+      61
+    ]
+  ],
+  "threshold": 0.5,
+  "cv_folds": 5,
+  "predictors": [
+    "age",
+    "sibsp",
+    "parch",
+    "fare",
+    "ticket_size",
+    "fare_per_listed_ticket_member",
+    "pclass",
+    "sex",
+    "embarked",
+    "class_sex",
+    "family_band"
+  ]
+}

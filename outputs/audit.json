@@ -1,0 +1,25 @@
+{
+  "input_sha256": "9a170dca9f272230c1d849f59c6efd430ff4204720329ab1940228f16adcb5f8",
+  "raw_rows": 1310,
+  "passengers": 1309,
+  "blank_rows_removed": 1,
+  "full_duplicate_rows": 0,
+  "repeated_name_rows": 4,
+  "ticket_labels": 929,
+  "missing": {
+    "pclass": 0,
+    "survived": 0,
+    "name": 0,
+    "sex": 0,
+    "age": 263,
+    "sibsp": 0,
+    "parch": 0,
+    "ticket": 0,
+    "fare": 1,
+    "cabin": 1014,
+    "embarked": 2,
+    "boat": 823,
+    "body": 1188,
+    "home.dest": 564
+  }
+}

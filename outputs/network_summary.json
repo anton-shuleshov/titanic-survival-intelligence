@@ -1,0 +1,19 @@
+{
+  "nodes": 1309,
+  "edges": 788,
+  "ticket_edges": 721,
+  "cabin_edges": 186,
+  "components": 902,
+  "non_singletons": 222,
+  "largest": 12,
+  "mixed_components": 91,
+  "component_overlap_in_ticket_holdout": 3,
+  "component_group_cv_auc": 0.8624886885044398,
+  "component_holdout": {
+    "train_n": 1048,
+    "test_n": 261,
+    "component_overlap": 0,
+    "roc_auc": 0.8454037267080745,
+    "accuracy": 0.7701149425287356
+  }
+}

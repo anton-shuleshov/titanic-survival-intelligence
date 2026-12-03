@@ -1,0 +1,62 @@
+---
+title: "Titanic — Beyond the Numbers: independent R notebook"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    code_folding: show
+---
+
+Independent descriptive reproduction using the teaching extract. Python results in the main report include additional modeling and graph analysis. These sources are not merged with the base R historical table.
+
+```{r setup, message=FALSE}
+library(dplyr)
+library(ggplot2)
+raw <- read.csv2("data/raw/titanic.txt", na.strings = c("", "NA"),
+                 stringsAsFactors = FALSE)
+d <- raw |> filter(!if_all(everything(), is.na)) |>
+  mutate(family_size = 1 + sibsp + parch,
+         family_band = case_when(family_size == 1 ~ "No listed relatives",
+                                 family_size <= 4 ~ "2–4", TRUE ~ "5+"))
+stopifnot(nrow(d) == 1309, sum(d$survived) == 500)
+```
+
+## Class, sex and family
+
+```{r}
+d |> group_by(pclass, sex) |>
+  summarise(n = n(), survived = sum(survived), rate = mean(survived), .groups = "drop") |>
+  knitr::kable(digits = 3)
+ggplot(d, aes(factor(pclass), fill = factor(survived))) +
+  geom_bar(position = "fill") + facet_wrap(~sex) +
+  labs(x = "Class", y = "Share", fill = "Survived") + theme_minimal()
+```
+
+## Ticket economics
+
+The three scenarios below are recorded-fare aggregations, not verified historical revenue.
+
+```{r}
+d |> summarise(row_sum = sum(fare, na.rm = TRUE))
+d |> distinct(ticket, fare) |> summarise(ticket_fare_sum = sum(fare, na.rm = TRUE))
+d |> group_by(ticket) |> summarise(min_fare = if (all(is.na(fare))) NA_real_ else min(fare, na.rm = TRUE), .groups = "drop") |>
+  summarise(min_sum = sum(min_fare, na.rm = TRUE))
+```
+
+## Documentation bias
+
+```{r}
+d |> group_by(pclass) |> summarise(age_known = mean(!is.na(age)),
+                                  cabin_known = mean(!is.na(cabin)), .groups = "drop")
+```
+
+## Independent historical context
+
+```{r}
+# Base R aggregate table; not a record-level join with the teaching file.
+apply(datasets::Titanic, c(1, 4), sum)
+```
+
+## Limitations
+
+One historical event, incomplete records, overlapping passenger groups, no causal or deployment interpretation. The R notebook is provided for local execution in RStudio; Python results have been executed independently.
