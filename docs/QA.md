@@ -15,3 +15,5 @@
 - Uploaded `powerbi/Titanic.pbix` has ten page definitions, 95 visual containers and an embedded model. The new CI check reconciles its ZIP CRC, page/visual identities, field bindings and map coordinates against regenerated PBIP. See the latest Actions result for pass/fail.
 - Explicit refresh, non-default threshold selection, map clicks and reopening the saved PBIX are not established by static screenshots.
 - The independent R workflow is now configured to render the notebook and compare descriptive counts and rates; check its execution result separately.
+
+- First independent R CI run [47141135058](https://github.com/anton-shuleshov/titanic-survival-intelligence/actions/runs/47141135058) found a `dplyr::summarise()` name-shadowing defect: after `survived = sum(survived)`, `mean(survived)` operated on the scalar sum. R script and notebook now calculate `rate = survived / n`; the source data and Python/BI results are unchanged. The corrected R run must pass independently.

@@ -14,11 +14,11 @@ stopifnot(nrow(passengers) == 1309, sum(passengers$survived) == 500)
 class_sex <- passengers |>
   group_by(pclass, sex) |>
   summarise(n = n(), survived = sum(survived),
-            rate = mean(survived), .groups = "drop")
+            rate = survived / n, .groups = "drop")
 family <- passengers |>
   group_by(family_band) |>
   summarise(n = n(), survived = sum(survived),
-            rate = mean(survived), .groups = "drop")
+            rate = survived / n, .groups = "drop")
 print(class_sex)
 print(family)
 dir.create("outputs/r", recursive = TRUE, showWarnings = FALSE)

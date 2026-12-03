@@ -25,7 +25,7 @@ stopifnot(nrow(d) == 1309, sum(d$survived) == 500)
 
 ```{r}
 d |> group_by(pclass, sex) |>
-  summarise(n = n(), survived = sum(survived), rate = mean(survived), .groups = "drop") |>
+  summarise(n = n(), survived = sum(survived), rate = survived / n, .groups = "drop") |>
   knitr::kable(digits = 3)
 ggplot(d, aes(factor(pclass), fill = factor(survived))) +
   geom_bar(position = "fill") + facet_wrap(~sex) +
