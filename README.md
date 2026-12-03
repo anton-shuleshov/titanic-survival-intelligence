@@ -3,6 +3,8 @@
 
 A historical data investigation developed from Inholland R, dplyr and SQL coursework. It examines how analytical grain, missing data, related observations and evaluation choices affect conclusions. It is not a competition leaderboard submission or a modern emergency prediction system.
 
+[![Research data quality](https://github.com/anton-shuleshov/titanic-survival-intelligence/actions/workflows/data-quality.yml/badge.svg)](https://github.com/anton-shuleshov/titanic-survival-intelligence/actions/workflows/data-quality.yml)
+
 ## Explore the project
 [Open the research website](https://anton-shuleshov.github.io/titanic-survival-intelligence/) after GitHub Pages is enabled, or open [index.html](index.html) locally in Safari or another modern browser. All 26 charts and interactive controls are embedded; no installation or internet is needed. The report includes cohort filtering, a fare aggregation calculator, a graph of the 30 largest connected components, a 101-threshold ML laboratory and three anonymous linear SHAP explanations.
 
@@ -44,4 +46,4 @@ The original source is required at `data/raw/titanic.txt`. Rebuild executes clea
 ## Data and scope
 The primary data are the Inholland teaching extract supplied by the project owner. Historical context uses separate published R aggregates and British inquiry design capacities. See [sources](docs/SOURCES.md) and [methodology](docs/METHODOLOGY.md).
 
-The project owner confirms permission to distribute the supplied teaching data; no independent legal verification is claimed. Native Power BI Desktop and R execution remain unverified. GitHub Actions is configured but its first remote execution has not yet been verified. No complete individual crew manifest or deck plan is included. Original coursework is unchanged.
+The project owner confirms permission to distribute the supplied teaching data; no independent legal verification is claimed. Native Power BI Desktop and R execution remain unverified. The [first independent GitHub Actions run](https://github.com/anton-shuleshov/titanic-survival-intelligence/actions/runs/47102503989) successfully validated committed outputs and reproduced the full Python pipeline. No complete individual crew manifest or deck plan is included. Original coursework is unchanged.
