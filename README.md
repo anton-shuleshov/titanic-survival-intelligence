@@ -6,7 +6,9 @@ A historical data investigation developed from Inholland R, dplyr and SQL course
 [![Research data quality](https://github.com/anton-shuleshov/titanic-survival-intelligence/actions/workflows/data-quality.yml/badge.svg)](https://github.com/anton-shuleshov/titanic-survival-intelligence/actions/workflows/data-quality.yml)
 
 ## Explore the project
-[Open the research website](https://anton-shuleshov.github.io/titanic-survival-intelligence/) after GitHub Pages is enabled, or open [index.html](index.html) locally in Safari or another modern browser. All 26 charts and interactive controls are embedded; no installation or internet is needed. The report includes cohort filtering, a fare aggregation calculator, a graph of the 30 largest connected components, a 101-threshold ML laboratory and three anonymous linear SHAP explanations.
+[Open the research website](https://anton-shuleshov.github.io/titanic-survival-intelligence/) or open [index.html](index.html) locally in Safari or another modern browser. All 26 charts and interactive controls are embedded; no installation or internet is needed. The report includes cohort filtering, a fare aggregation calculator, a graph of the 30 largest connected components, a 101-threshold ML laboratory and three anonymous linear SHAP explanations.
+
+[**Interactive geographic map**](https://anton-shuleshov.github.io/titanic-survival-intelligence/map.html) — compare embarkation ports by passenger class, count and observed survival; includes offline geographic geometry and a class-composition comparison.
 
 ## Selected findings
 - 1,309 passenger records; 500 recorded survivors; 929 distinct ticket labels. Women in first class have 96.5% observed survival versus 49.1% in third class. Small listed families have a higher raw rate, but their adjusted association is inconclusive.
