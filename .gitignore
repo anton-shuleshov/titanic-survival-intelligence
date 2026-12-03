@@ -7,3 +7,8 @@ __pycache__/
 .Rproj.user/
 .DS_Store
 outputs/r/
+
+# Generated editable Power BI artifact and local Desktop cache
+/powerbi/Titanic/
+**/.pbi/cache.abf
+**/.pbi/localSettings.json

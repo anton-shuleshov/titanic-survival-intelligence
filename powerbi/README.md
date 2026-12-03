@@ -11,7 +11,7 @@ Download the latest successful `titanic-powerbi` artifact from [Research data qu
 5. Groups & networks: family/ticket size, full-sample network components and conditional randomization.
 6. Data quality: missing age/cabin coverage and outcome differences.
 7. Model validation: grouped CV, ticket-held-out evaluation and imputation sensitivity.
-8. Threshold lab: confusion counts at chosen threshold and frozen calibration summary.
+8. Threshold lab: confusion counts at chosen threshold, independent full 101-point curve and frozen calibration summary.
 9. Subgroups & SHAP: accuracy, recall, false-positive rates, denominators and global linear explanations.
 10. Historical context: separate R aggregate groups and lifeboat design capacities vs recorded mentions.
 
@@ -23,6 +23,6 @@ From repository root, `python scripts/rebuild.py` reproduces the research. Then 
 
 ## Desktop acceptance
 
-Check 1,309 passengers, 500 recorded survivors, 38.2% observed survival, 929 distinct tickets, £43,550.49 passenger-row fare sum, £19,312.51 distinct ticket/fare sum. Check Cherbourg 270 records, 55.6% survival; select first class and verify 141 / 97 survivors (68.8%). Check holdout AUC 0.783 and accuracy 77.9%; threshold 0.50 counts TN 144, FP 19, FN 39, TP 61. The full report has not yet been opened in Desktop; native rendering, map interaction and DAX execution require owner validation. Save as `Titanic_Beyond_the_Numbers.pbix` only after testing.
+Check 1,309 passengers, 500 recorded survivors, 38.2% observed survival, 929 distinct tickets, £43,550.49 passenger-row fare sum, £19,312.51 distinct ticket/fare sum. Check Cherbourg 270 records, 55.6% survival; select first class and verify 141 / 97 survivors (68.8%). Check holdout AUC 0.783 and accuracy 77.9%; threshold 0.50 counts TN 144, FP 19, FN 39, TP 61. On 3 December 2026 the owner opened all ten pages and both maps in Windows Desktop. The initial Threshold Lab showed five field errors, while the other pages rendered. The revised build separates the cutoff selector from the 101-point diagnostic curve, uses integer keys, and replaces misleading stacked bars with clustered bars. Exact passenger and missing-cabin counts use text display measures; numeric measures are retained. The corrected build still requires Desktop acceptance, including map interaction and all four confusion-count cards. Save as `Titanic_Beyond_the_Numbers.pbix` only after testing.
 
 Historical aggregates and boat record mentions are not passenger-level joins or occupancy estimates. Model diagnostics are frozen research outputs, not modern operational predictions.

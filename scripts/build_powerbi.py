@@ -69,10 +69,25 @@ network=table("NetworkSummary",ints=("GraphEdges","GraphComponents","SharedPairs
 nodes=json.loads((ROOT/"outputs/network_local.json").read_text())["nodes"]
 sizes=Counter(Counter(n["component"] for n in nodes).values())
 comp=table("ComponentSizes",ints=("ComponentSize","ComponentCount"),records=[{"ComponentSize":k,"ComponentCount":v} for k,v in sorted(sizes.items())])
+# Use integer percentage-point keys, avoiding floating-point cutoff comparisons.
+cutoff_rows=[]
+with (DATA/"thresholds.csv").open(encoding="utf-8") as f:
+    for row in csv.DictReader(f):
+        cutoff_rows.append({"CutoffKey":round(float(row["threshold"])*100),
+            "Cutoff":float(row["threshold"]),"TrueNegativeCount":int(row["tn"]),
+            "FalsePositiveCount":int(row["fp"]),"FalseNegativeCount":int(row["fn"]),
+            "TruePositiveCount":int(row["tp"]),"AccuracyValue":row["accuracy"],
+            "PrecisionValue":row["precision"],"RecallValue":row["recall"],"FalsePositiveRateValue":row["fpr"]})
+assert [row["CutoffKey"] for row in cutoff_rows]==list(range(101))
+assert all(sum(row[k] for k in ("TrueNegativeCount","FalsePositiveCount","FalseNegativeCount","TruePositiveCount"))==ml["test_n"] for row in cutoff_rows)
+assert [cutoff_rows[50][k] for k in ("TrueNegativeCount","FalsePositiveCount","FalseNegativeCount","TruePositiveCount")]==[144,19,39,61]
+curve=table("DecisionCurve",ints=("CutoffKey","TrueNegativeCount","FalsePositiveCount","FalseNegativeCount","TruePositiveCount"),records=cutoff_rows)
+selector=table("CutoffSelection",text=("CutoffLabel",),ints=("SelectionKey",),records=[
+    {"SelectionKey":k,"CutoffLabel":f"{k/100:.2f}"} for k in range(101)])
 tables=[fact,dimclass,dimticket,dimport,
  table("ModelCV","model_comparison.csv",("model",)),
  table("Calibration","calibration.csv",("bin",),("n",)),
- table("Thresholds","thresholds.csv",(),("tn","fp","fn","tp")),
+ curve,selector,
  table("Subgroups","subgroup_errors.csv",("dimension","group"),("n","positives","negatives")),
  table("HistoricalContext","historical_context.csv",("group",),("n","survived")),
  table("BoatRecords","boat_records.csv",("boat",),("design_capacity_british_inquiry","passenger_records_mentioning","single_label_records","multi_label_records")),
@@ -98,21 +113,24 @@ for name,expr,fmt in [
  ("Mapped survival rate",'IF(HASONEVALUE(DimPort[PortCode]) && NOT ISBLANK(SELECTEDVALUE(DimPort[PortCode])), [Survival Rate])',"0.0%")]:
     add(F,name,expr,fmt)
 def selected(entity,name,col,fmt="0.0"):
-    add(entity,name,f"SELECTEDVALUE({entity}[{col}])",fmt)
+    add(entity,name,f"SELECTEDVALUE('{entity}'[{col}])",fmt)
 for entity,items in [
  ("ModelCV",[("CV ROC AUC","cv_auc","0.000"),("CV accuracy","cv_accuracy","0.0%"),("CV F1","cv_f1","0.000")]),
  ("HoldoutSummary",[("Holdout ROC AUC","TestAUC","0.000"),("Holdout accuracy","TestAccuracy","0.0%"),("Holdout records","TestRows","#,0"),("Holdout ticket overlap","TicketOverlap","#,0")]),
  ("NetworkSummary",[("Graph edges total","GraphEdges","#,0"),("Connected components total","GraphComponents","#,0"),("Shared-ticket pairs","SharedPairs","#,0"),("Observed pair concordance","ObservedConcordance","0.0%"),("Randomized pair concordance","RandomizedConcordance","0.0%")]),
  ("ComponentSizes",[("Components of this size","ComponentCount","#,0")]),
- ("Thresholds",[("Threshold accuracy","accuracy","0.0%"),("Threshold precision","precision","0.0%"),("Threshold recall","recall","0.0%"),("Threshold false positive rate","fpr","0.0%")]),
+ ("DecisionCurve",[("Threshold accuracy","AccuracyValue","0.0%"),("Threshold precision","PrecisionValue","0.0%"),("Threshold recall","RecallValue","0.0%"),("Threshold false positive rate","FalsePositiveRateValue","0.0%")]),
  ("Calibration",[("Calibration observed rate","observed","0.0%"),("Calibration mean prediction","mean_probability","0.0%"),("Calibration bin count","n","#,0")]),
  ("Explainability",[("Mean absolute SHAP log odds","mean_abs_log_odds","0.000")]),
  ("Imputation",[("Imputation CV AUC","cv_auc","0.000")]),
  ("HistoricalContext",[("Historical group survival","rate","0.0%"),("Historical group records","n","#,0")]),
  ("BoatRecords",[("Design capacity","design_capacity_british_inquiry","#,0"),("Records mentioning boat","passenger_records_mentioning","#,0")])]:
     for name,col,fmt in items: selected(entity,name,col,fmt)
-for name,col in [("True negatives at threshold","tn"),("False positives at threshold","fp"),("False negatives at threshold","fn"),("True positives at threshold","tp")]:
-    add("Thresholds",name,f"IF(ISFILTERED(Thresholds[threshold]), SELECTEDVALUE(Thresholds[{col}]), CALCULATE(SELECTEDVALUE(Thresholds[{col}]), Thresholds[threshold]=0.5))","#,0")
+for name,col in [("True negatives at threshold","TrueNegativeCount"),("False positives at threshold","FalsePositiveCount"),("False negatives at threshold","FalseNegativeCount"),("True positives at threshold","TruePositiveCount")]:
+    add("DecisionCurve",name,f"VAR CutoffId = SELECTEDVALUE('CutoffSelection'[SelectionKey], 50) RETURN CALCULATE(MAX('DecisionCurve'[{col}]), FILTER(ALL('DecisionCurve'), 'DecisionCurve'[CutoffKey] = CutoffId))","#,0")
+# Exact count display for large card values; numeric measures remain available for charts.
+add(F,"Passenger count label",'FORMAT([Passengers], "#,0")')
+add(F,"Missing cabin count label",'FORMAT([Missing cabin records], "#,0")')
 for name,col,fmt in [("Subgroup accuracy","accuracy","0.0%"),("Subgroup recall","tpr","0.0%"),("Subgroup FPR","fpr","0.0%"),("Subgroup records","n","#,0")]:
     add("Subgroups",name,f'IF(ISFILTERED(Subgroups[dimension]), SELECTEDVALUE(Subgroups[{col}]), CALCULATE(SELECTEDVALUE(Subgroups[{col}]), Subgroups[dimension]="sex"))',fmt)
 columns={c["name"].casefold() for t in tables for c in t["columns"]}
@@ -176,6 +194,8 @@ def visual(page, number, kind, x,y,w,h, roles, title):
                "visualContainerObjects":container(title)}}
     if kind=="slicer":
         obj["visual"]["objects"]={"data":[{"properties":{"mode":literal("'Dropdown'")}}]}
+        if roles["Values"][0]["field"]["Column"]["Expression"]["SourceRef"]["Entity"]=="CutoffSelection":
+            obj["visual"]["objects"]["selection"]=[{"properties":{"singleSelect":literal("true")}}]
     save(DEFINITION/"pages"/page/"visuals"/name/"visual.json",obj)
 def text_box(page, number, x,y,w,h, content, size, fg, bg, bold=False):
     name=uid(page+str(number)).replace("-","")[:20]
@@ -214,13 +234,13 @@ def filters(p):
     slicer(p,1,"DimClass","class_name",20,130,610,90,"Passenger class")
     slicer(p,2,F,"sex",650,130,610,90,"Recorded sex")
 def rank(p,n,x,y,w,h,entity,col,series,title):
-    chart(p,n,"barChart",x,y,w,h,entity,col,series,title)
+    chart(p,n,"clusteredBarChart",x,y,w,h,entity,col,series,title)
 def col(p,n,x,y,w,h,entity,col,series,title,legend=None):
     chart(p,n,"clusteredColumnChart",x,y,w,h,entity,col,series,title,legend)
 overview=page("overview","Overview","01  |  TITANIC — BEYOND THE NUMBERS",
               "Passenger teaching extract • 1,309 records, 929 ticket labels • Filter class or recorded sex.")
 filters(overview)
-cards(overview,[("Passengers",F,"Passenger records"),("Recorded Survivors",F,"Recorded survivors"),
+cards(overview,[("Passenger count label",F,"Passenger records"),("Recorded Survivors",F,"Recorded survivors"),
                 ("Survival Rate",F,"Observed survival"),("Unique tickets",F,"Distinct ticket labels")])
 col(overview,3,20,395,610,269,"DimClass","class_name",[("Passengers",F),("Recorded Survivors",F)],"Passenger records and survivors by class")
 col(overview,4,650,395,610,269,F,"sex",[("Survival Rate",F)],"Observed survival by recorded sex")
@@ -292,7 +312,7 @@ col(groups,5,650,285,610,379,"ComponentSizes","ComponentSize",[("Components of t
 quality=page("quality","Data quality","06  |  DOCUMENTATION & MISSING-DATA BIAS",
              "Missingness reflects documentation, not proof of an individual's circumstances.")
 filters(quality)
-cards(quality,[("Known Age Rate",F,"Age recorded"),("Cabin Coverage",F,"Cabin recorded"),("Missing age records",F,"Missing age"),("Missing cabin records",F,"Missing cabin")])
+cards(quality,[("Known Age Rate",F,"Age recorded"),("Cabin Coverage",F,"Cabin recorded"),("Missing age records",F,"Missing age"),("Missing cabin count label",F,"Missing cabin")])
 col(quality,3,20,395,610,269,"DimClass","class_name",[("Known Age Rate",F),("Cabin Coverage",F)],"Documentation coverage by class")
 col(quality,4,650,395,610,269,F,"age_missing",[("Survival Rate",F)],"Survival by age missingness (0 known; 1 missing)")
 model=page("model","Model validation","07  |  GROUPED MACHINE-LEARNING VALIDATION",
@@ -303,11 +323,11 @@ rank(model,3,20,285,610,379,"ModelCV","model",[("CV ROC AUC","ModelCV")],"Candid
 rank(model,4,650,285,610,379,"Imputation","variant",[("Imputation CV AUC","Imputation")],"Sensitivity to age and imputation choices")
 threshold=page("threshold","Threshold lab","08  |  CLASSIFICATION THRESHOLD LAB",
                "Frozen 263-record holdout. Default confusion counts use threshold 0.50. Select one threshold to update counts.")
-slicer(threshold,1,"Thresholds","threshold",20,130,610,90,"Classification threshold")
-text_box(threshold,93,650,130,610,90,"Select a threshold for counts. Clearing the slicer restores all 101 points on the trade-off chart.",12,"#315568","#E8EEF0")
-cards(threshold,[("True negatives at threshold","Thresholds","True negatives"),("False positives at threshold","Thresholds","False positives"),
-                 ("False negatives at threshold","Thresholds","False negatives"),("True positives at threshold","Thresholds","True positives")])
-chart(threshold,3,"lineChart",20,395,610,269,"Thresholds","threshold",[(m,"Thresholds") for m in ["Threshold accuracy","Threshold precision","Threshold recall","Threshold false positive rate"]],"Accuracy, precision, recall and false-positive rate")
+slicer(threshold,1,"CutoffSelection","CutoffLabel",20,130,610,90,"Classification threshold")
+text_box(threshold,93,650,130,610,90,"Select one threshold for counts. The trade-off chart always shows all 101 points; no or multiple selections use 0.50.",12,"#315568","#E8EEF0")
+cards(threshold,[("True negatives at threshold","DecisionCurve","True negatives"),("False positives at threshold","DecisionCurve","False positives"),
+                 ("False negatives at threshold","DecisionCurve","False negatives"),("True positives at threshold","DecisionCurve","True positives")])
+chart(threshold,3,"lineChart",20,395,610,269,"DecisionCurve","Cutoff",[(m,"DecisionCurve") for m in ["Threshold accuracy","Threshold precision","Threshold recall","Threshold false positive rate"]],"Accuracy, precision, recall and false-positive rate")
 col(threshold,4,650,395,610,269,"Calibration","bin",[("Calibration observed rate","Calibration"),("Calibration mean prediction","Calibration")],"Calibration | observed vs mean predicted probability")
 fair=page("fairness","Subgroups & SHAP","09  |  SUBGROUP ERRORS & EXPLAINABILITY",
           "Fixed 0.50 threshold; overlapping subgroup dimensions are not additive. Small groups need caution.")
