@@ -6,3 +6,6 @@
 *.sql linguist-language=SQL linguist-detectable=true
 *.Rmd linguist-language=RMarkdown linguist-detectable=true
 *.dax linguist-language=DAX linguist-detectable=true
+
+# Required bundled base theme is a resource, not authored analytical code.
+/powerbi/resources/** linguist-vendored=true

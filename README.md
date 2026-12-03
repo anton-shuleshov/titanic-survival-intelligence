@@ -10,11 +10,11 @@ A historical data investigation developed from Inholland R, dplyr and SQL course
 
 [**Interactive geographic map**](https://anton-shuleshov.github.io/titanic-survival-intelligence/map.html) — compare embarkation ports by passenger class, count and observed survival; includes offline geographic geometry and a class-composition comparison.
 
-[**Native Power BI — 10-page editable project**](powerbi/README.md) · [Download build artifact](https://github.com/anton-shuleshov/titanic-survival-intelligence/actions/workflows/data-quality.yml). Includes two embarkation Shape Maps, disconnected ML diagnostics and historical context. Corrected build: all ten pages, both maps and default threshold counts confirmed by owner Windows Desktop screenshots; non-default interactions and saved PBIX acceptance remain pending.
+[**Download Power BI report (.pbix)**](powerbi/Titanic.pbix) · [Native Power BI — 10-page editable project](powerbi/README.md) · [Download build artifact](https://github.com/anton-shuleshov/titanic-survival-intelligence/actions/workflows/data-quality.yml). Includes two embarkation Shape Maps, disconnected ML diagnostics and historical context. Corrected build: all ten pages, both maps and default threshold counts confirmed by owner Windows Desktop screenshots; non-default interactions and saved PBIX acceptance remain pending.
 
 ## Selected findings
 - 1,309 passenger records; 500 recorded survivors; 929 distinct ticket labels. Women in first class have 96.5% observed survival versus 49.1% in third class. Small listed families have a higher raw rate, but their adjusted association is inconclusive.
-- Summing recorded fares at passenger grain yields £43,550.49; summing distinct ticket/fare combinations yields £19,312.51. This 2.25× discrepancy demonstrates aggregation risk, not a verified historical revenue figure.
+- Summing recorded fares at passenger grain yields £43,550.49; summing distinct ticket/fare combinations yields £19,312.51. This 2.26× discrepancy demonstrates aggregation risk, not a verified historical revenue figure.
 - Shared-ticket pairs have 74.5% outcome concordance versus 57.2% under conditional randomization (3,000 permutations). The combined ticket/cabin proxy graph contains 788 distinct edges and 902 connected components.
 - Logistic regression leads five candidate pipelines in training group CV (ROC-AUC 0.869); its separate ticket-held-out AUC is 0.783 and accuracy 77.9%. An alternative whole-component split yields AUC 0.845 on a different holdout, with zero component overlap. Scores are not directly comparable.
 - The fixed threshold produces similar overall accuracy by sex but substantially different recall (91.9% versus 10.5%). Subgroup denominators and calibration are reported; this is not a fairness certification.
@@ -27,9 +27,11 @@ python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 python scripts/rebuild.py
+python scripts/build_powerbi.py
+python scripts/validate_pbix.py
 ```
 
-The original source is required at `data/raw/titanic.txt`. Rebuild executes cleaning, statistics, ML, graph analysis, SQLite/BI exports, report rendering and validation. Run `python scripts/validate_extended.py` to check existing outputs without retraining. On Windows activate with `.venv\\Scripts\\activate` in cmd. Use `Titanic.Rproj` in RStudio, install dplyr, ggplot2, scales, knitr and rmarkdown, and knit `research.Rmd` for an independent descriptive analysis. R has not been executed in the delivery environment.
+The original source is required at `data/raw/titanic.txt`. Rebuild executes cleaning, statistics, ML, graph analysis, SQLite/BI exports, report rendering and validation. Run `python scripts/validate_extended.py` to check existing outputs without retraining. On Windows activate with `.venv\\Scripts\\activate` in cmd. Use `Titanic.Rproj` in RStudio, install dplyr, ggplot2, scales, knitr and rmarkdown, and knit `research.Rmd` for an independent descriptive analysis. An independent [R reproducibility workflow](https://github.com/anton-shuleshov/titanic-survival-intelligence/actions/workflows/r-report-build.yml) is configured; consult its run result before claiming a successful R build.
 
 ## Files
 | Location | Purpose |
@@ -42,7 +44,7 @@ The original source is required at `data/raw/titanic.txt`. Rebuild executes clea
 | `scripts/rebuild.py` | End-to-end rebuild |
 | `research.Rmd`, `Titanic.Rproj` | Independent RStudio notebook |
 | `data/derived/titanic_local.sqlite` | Local database; use `sql/analysis.sql` and `sql/extended.sql` |
-| `powerbi/` | Prepared tables, DAX, base theme, native 10-page PBIP generator and acceptance instructions |
+| `powerbi/` | Desktop-saved PBIX, source tables, DAX, base theme and reproducible 10-page PBIP |
 | `outputs/` | Machine-readable findings and visualizations |
 | `docs/` | Sources, methodology, data dictionary, QA and limitations |
 | `.github/workflows/` | Automated validation and full Python rebuild on GitHub Actions |
@@ -50,4 +52,4 @@ The original source is required at `data/raw/titanic.txt`. Rebuild executes clea
 ## Data and scope
 The primary data are the Inholland teaching extract supplied by the project owner. Historical context uses separate published R aggregates and British inquiry design capacities. See [sources](docs/SOURCES.md) and [methodology](docs/METHODOLOGY.md).
 
-The project owner confirms permission to distribute the supplied teaching data; no independent legal verification is claimed. Native Power BI is generated automatically; Corrected Desktop rendering is confirmed; explicit interaction/refresh checks, saved PBIX acceptance and R execution remain unverified. The [first independent GitHub Actions run](https://github.com/anton-shuleshov/titanic-survival-intelligence/actions/runs/47102503989) successfully validated committed outputs and reproduced the full Python pipeline. No complete individual crew manifest or deck plan is included. Original coursework is unchanged.
+The project owner confirms permission to distribute the supplied teaching data; no independent legal verification is claimed. The corrected report rendered all ten pages and both maps in Windows Desktop. The uploaded PBIX has ten page definitions, 95 visual containers and an embedded model. The CI structure comparison is separate from native DAX execution, refresh and reopening. The independent R workflow is newly configured; its result must be checked. The [first independent GitHub Actions run](https://github.com/anton-shuleshov/titanic-survival-intelligence/actions/runs/47102503989) successfully validated committed outputs and reproduced the full Python pipeline. No complete individual crew manifest or deck plan is included. Original coursework is unchanged.

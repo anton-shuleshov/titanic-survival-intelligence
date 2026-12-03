@@ -18,6 +18,8 @@ jobs:
         run: python scripts/rebuild.py
       - name: Generate editable Titanic Power BI
         run: python scripts/build_powerbi.py
+      - name: Reconcile saved PBIX with generated report
+        run: python scripts/validate_pbix.py
       - name: Upload Titanic Power BI report
         uses: actions/upload-artifact@v4
         with:
